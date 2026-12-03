@@ -30,6 +30,9 @@ from src.database import (
     obter_filamento,
     registrar_impressao,
 )
+
+from src.exportar import exportar
+
 from src.gcode_parser import ler_gcode
 
 # Carrega as variaveis do arquivo .env
@@ -404,6 +407,7 @@ def main() -> None:
     app.add_handler(CommandHandler("andamento", andamento))
     app.add_handler(CommandHandler("cancelar", cancelar))
     app.add_handler(CommandHandler("demo", demo))
+    app.add_handler(CommandHandler("exportar", exportar))
     app.add_handler(MessageHandler(filters.Document.ALL, receber_gcode))
     app.add_handler(CallbackQueryHandler(decidir, pattern=r"^(iniciar|descartar):"))
 
